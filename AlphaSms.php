@@ -394,7 +394,7 @@ class AlphaSms
             if (simplexml_load_string($response)) {
                 $this->responseObject = simplexml_load_string($response);
             } else {
-                die('Bad response: <br>' . htmlspecialchars($response));
+                throw new \RuntimeException('Bad response: <br>' . htmlspecialchars($response));
             }
         }
 
@@ -404,7 +404,7 @@ class AlphaSms
         curl_close($ch);
 
         if ($errno) {
-            die('cURL error #' . $errno . ' - ' . $error);
+            throw new \RuntimeException('cURL error #' . $errno . ' - ' . $error);
         }
     }
 }
